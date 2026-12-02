@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { GIVEBUTTER_URL } from "../constants";
@@ -105,13 +106,13 @@ export default function MissionPage() {
           <p className="text-zinc-500 text-sm mb-6 tracking-wide">
             Join us in carrying Timmy&apos;s spirit forward.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-            <a
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
               href="/events"
               className="inline-block bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold px-8 py-4 rounded text-sm tracking-wide transition-colors"
             >
               See Events
-            </a>
+            </Link>
             <a
               href={GIVEBUTTER_URL}
               target="_blank"
@@ -121,11 +122,6 @@ export default function MissionPage() {
               Donate
             </a>
           </div>
-          <p className="text-zinc-400 text-xs tracking-wide max-w-md mx-auto leading-relaxed">
-            Galavant Multisport is a registered 501(c)(3) charitable
-            organization. EIN: 41-2993622. Donations are tax-deductible to the
-            extent allowed by law.
-          </p>
         </div>
       </main>
 

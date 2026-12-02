@@ -21,24 +21,33 @@ export default function HeroMarquee({ images }: Props) {
     );
   }
 
-  // Duplicate so the second copy seamlessly follows the first.
+  // Render the set twice so the second copy seamlessly follows the first.
   // The animation translates -50% (one full set width) then loops.
-  const doubled = [...images, ...images];
+  // The images are decorative, so the strip is exposed to assistive tech as
+  // a single labelled image and the duplicate copy is hidden entirely.
+  const renderSet = (copy: 0 | 1) =>
+    images.map((src, i) => (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        key={`${copy}-${i}`}
+        src={src}
+        alt=""
+        aria-hidden={copy === 1 ? true : undefined}
+        className="h-full w-auto block flex-shrink-0"
+        loading={copy === 0 ? "eager" : "lazy"}
+        decoding="async"
+      />
+    ));
 
   return (
-    <div className="marquee-container w-full h-[300px] sm:h-[350px] overflow-hidden">
+    <div
+      className="marquee-container w-full h-[300px] sm:h-[350px] overflow-hidden"
+      role="img"
+      aria-label="Photos of Galavant adventures"
+    >
       <div className="marquee-track flex h-full gap-2 w-max">
-        {doubled.map((src, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={i}
-            src={src}
-            alt={`Slideshow photo ${(i % images.length) + 1}`}
-            className="h-full w-auto block flex-shrink-0"
-            loading="eager"
-            decoding="async"
-          />
-        ))}
+        {renderSet(0)}
+        {renderSet(1)}
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { FEATURED_ORGS, GIVEBUTTER_URL, SCHOLARSHIP_SUMMARY } from "../constants";
 
 export const metadata = {
   title: "Impact — Galavant Multisport",
@@ -8,31 +9,13 @@ export const metadata = {
     "The programs and organizations Galavant Multisport supports, plus the Timothy J. Chant Memorial Scholarship at Westwood High School.",
 };
 
-const FEATURED = [
-  {
-    name: "A Walk On Water",
-    description:
-      "A nonprofit delivering life-changing surf therapy to children with special needs and their families. Since 2012, AWOW has served over 1,000 families through guided surf events that combine ocean therapy with yoga, art, music, and community.",
-    href: "https://awalkonwater.org",
-    image: "/photos/slideshow/walkonwaterspringlake.JPG",
-  },
-  {
-    name: "The Summit Squad",
-    description:
-      "A hiking program Timmy started in Westwood, MA. Each June, The Summit Squad brings a group of seniors on a hiking trip in New England.",
-    href: null,
-    image: null,
-  },
-  {
-    name: "F.O.R.E.S.T. Program",
-    description:
-      "Run by Vermont Huts & Trails, F.O.R.E.S.T. (Fostering Outdoor Recreation, Education, Sustainability, and Teamwork) provides free backcountry retreats to underserved youth and marginalized communities — including transportation, gear, and meals.",
-    href: "https://vermonthuts.org/forest-program/",
-    image: null,
-  },
-];
+const FEATURED = FEATURED_ORGS;
 
 const SCHOLARSHIP_RECIPIENTS = [{ year: "2026", name: "Dante Dionisi" }];
+
+// Donors with a yearly recurring gift of $50 or more.
+// Add one name per line, e.g. "Jane Smith", "The Smith Family".
+const FIELD_CORRESPONDENTS: string[] = ["Paul Chant", "Christopher Jaquith"];
 
 export default function ImpactPage() {
   return (
@@ -59,7 +42,7 @@ export default function ImpactPage() {
               Impact
             </p>
             <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight max-w-3xl mx-auto drop-shadow-lg">
-              Check out Galavant&apos;s impact!
+              Check out Galavant&apos;s Impact!
             </h1>
           </div>
         </div>
@@ -138,6 +121,39 @@ export default function ImpactPage() {
           </div>
         </section>
 
+        {/* Field Correspondents */}
+        <section className="bg-white border-t border-zinc-100 px-6 py-20 sm:py-24">
+          <div className="max-w-4xl mx-auto text-center">
+            <p className="text-[#2563eb] text-xs font-bold tracking-[0.4em] uppercase mb-4">
+              Thank You
+            </p>
+            <h2 className="text-zinc-900 text-3xl sm:text-4xl font-black leading-tight mb-6">
+              Field Correspondents
+            </h2>
+            <p className="text-zinc-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-12">
+              Field Correspondents are supporters who give $50 or more each
+              year through a recurring donation.
+            </p>
+
+            {FIELD_CORRESPONDENTS.length > 0 && (
+              <ul className="text-zinc-700 text-sm sm:text-base space-y-1.5 mb-12">
+                {FIELD_CORRESPONDENTS.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            )}
+
+            <a
+              href={GIVEBUTTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-[#dc2626] hover:bg-[#b91c1c] text-white text-sm font-bold tracking-wide uppercase px-8 py-4 transition-colors"
+            >
+              Become a Field Correspondent
+            </a>
+          </div>
+        </section>
+
         {/* Memorial Scholarship */}
         <section className="bg-zinc-50 border-t border-zinc-100 px-6 py-20 sm:py-24">
           <div className="max-w-3xl mx-auto">
@@ -162,10 +178,7 @@ export default function ImpactPage() {
 
             {/* Body — verbatim copy provided */}
             <p className="text-zinc-700 text-base sm:text-lg leading-relaxed mb-6">
-              The Timothy J. Chant Memorial Scholarship honors the life and
-              spirit of Tim Chant by recognizing a graduating student from
-              Westwood High School who demonstrates a strong commitment to
-              their education & community.
+              {SCHOLARSHIP_SUMMARY}
             </p>
             <p className="text-zinc-700 text-base sm:text-lg leading-relaxed">
               This scholarship is awarded to a student who embodies Tim&apos;s

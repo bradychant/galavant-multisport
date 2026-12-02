@@ -9,13 +9,9 @@
 body {
   background: #ffffff;
   color: #111111;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   margin: 0;
   padding: 0;
-}
-
-.logo-text {
-  font-family: var(--font-syncopate);
 }
 
 @keyframes marquee-scroll {
@@ -56,5 +52,15 @@ body {
 @media (hover: none) {
   .marquee-track {
     animation-play-state: running !important;
+  }
+}
+
+/* Respect users who ask for less motion. Removing the animation outright
+   (rather than pausing it) means the (hover: none) play-state override above
+   has nothing to act on, and this rule comes later so it wins regardless. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+    will-change: auto;
   }
 }

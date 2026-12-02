@@ -12,11 +12,24 @@ export default function EventsPage() {
       <Navbar />
 
       <main className="flex-1 pt-20 sm:pt-28">
-        {/* Page header */}
-        <div className="bg-white border-b border-zinc-100 px-6 py-10 sm:py-12 text-center">
-          <h1 className="text-zinc-900 text-4xl sm:text-5xl font-black leading-tight tracking-tight">
-            Events
-          </h1>
+        {/* Page header — image background */}
+        <div className="relative bg-zinc-900 border-b border-zinc-100 overflow-hidden">
+          <Image
+            src="/photos/slideshow/IMG_3517.jpeg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          {/* Dark overlay for legibility */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/55 to-black/70" />
+
+          <div className="relative px-6 py-24 sm:py-32 lg:py-40 text-center">
+            <h1 className="text-white text-4xl sm:text-5xl font-black leading-tight tracking-tight drop-shadow-lg">
+              Events
+            </h1>
+          </div>
         </div>
 
         {/* Tim's Ride */}
@@ -57,10 +70,10 @@ export default function EventsPage() {
                     here as it gets closer. In the meantime, reach out to
                     Brady at{" "}
                     <a
-                      href="tel:+14016490179"
-                      className="text-[#2563eb] font-bold hover:underline whitespace-nowrap"
+                      href="mailto:galavantms@gmail.com"
+                      className="text-[#2563eb] font-bold hover:underline break-all sm:break-normal"
                     >
-                      401-649-0179
+                      galavantms@gmail.com
                     </a>{" "}
                     with any questions.
                   </p>
