@@ -70,10 +70,10 @@ export default function EventsPage() {
                     here as it gets closer. In the meantime, reach out to
                     Brady at{" "}
                     <a
-                      href="mailto:galavantms@gmail.com"
+                      href="mailto:brady@galavantmultisport.org"
                       className="text-[#2563eb] font-bold hover:underline break-all sm:break-normal"
                     >
-                      galavantms@gmail.com
+                      brady@galavantmultisport.org
                     </a>{" "}
                     with any questions.
                   </p>

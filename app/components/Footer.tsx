@@ -32,7 +32,7 @@ export default function Footer() {
             </a>
             <span className="text-zinc-200">·</span>
             <a
-              href="mailto:galavantms@gmail.com"
+              href="mailto:brady@galavantmultisport.org"
               className="text-zinc-400 hover:text-zinc-900 transition-colors font-medium tracking-wide"
             >
               Contact
