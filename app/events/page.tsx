@@ -34,7 +34,20 @@ export default function EventsPage() {
 
         {/* Tim's Ride */}
         <section className="px-6 py-10 sm:py-12">
-          <div className="max-w-3xl mx-auto">
+          <div className="max-w-3xl mx-auto space-y-8">
+            {/* Galavant Bar Crawl — upcoming */}
+            <article className="bg-white rounded-2xl border border-zinc-200 overflow-hidden">
+              <div className="p-7 sm:p-10">
+                <p className="text-[#2563eb] text-xs font-bold tracking-[0.4em] uppercase mb-3">
+                  3rd Annual — December 12, 2026
+                </p>
+                <h2 className="text-zinc-900 text-3xl sm:text-4xl font-black leading-tight">
+                  Galavant Bar Crawl
+                </h2>
+              </div>
+            </article>
+
+            {/* Tim's Ride — past */}
             <article className="bg-white rounded-2xl border border-zinc-200 overflow-hidden">
               {/* Image */}
               <div className="aspect-[16/9] relative bg-zinc-100">
